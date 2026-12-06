@@ -1,26 +1,107 @@
-import Image from "next/image";
 import Link from "next/link";
-import { ContinueReading } from "@/components/continue-reading";
+import { Avatar } from "@/components/avatar";
+import { CorrectionCard } from "@/components/correction-card";
+import { Icon } from "@/components/icons";
+import { LogoMark } from "@/components/logo";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { Icon } from "@/components/icons";
-import { chapters, site, suspects } from "@/lib/story";
+import { Badge, SectionHeading } from "@/components/ui";
+import { demoCorrections, demoProfiles } from "@/lib/data";
 
-const steps = [
+const aline = demoProfiles.find((profile) => profile.id === "aline")!;
+const jiwon = demoProfiles.find((profile) => profile.id === "jiwon")!;
+const seedCorrection = demoCorrections[0];
+
+const coreFeatures = [
   {
-    n: "01",
-    title: "Read the chapters",
-    text: "Eight chapters, roughly forty minutes, written as the auditor's own file. Rain, ledgers, a stairwell, and a ministry that has already decided what happened.",
+    icon: "spark" as const,
+    title: "Ieum Match",
+    kicker: "One person, one week",
+    body: "A weekly match with one Korean speaker, chosen for level, interests and a real overlap in your calendars. You get the score and the reasons — not a swipe feed.",
+    detail: "Availability overlap · level fit · shared interests",
   },
   {
-    n: "02",
-    title: "File the exhibits",
-    text: "Each chapter closes with a piece of evidence. File the chapter and the exhibit enters your case board — the watch, the tape, the button, the note in the lining.",
+    icon: "chat" as const,
+    title: "Conversation Room",
+    kicker: "Text, voice, correction",
+    body: "Real text chat with assistive translation, Korean text-to-speech, voice notes, and inline corrections with a word-level diff and a reason you can keep.",
+    detail: "Translation toggle · 45-second voice notes · block state",
   },
   {
-    n: "03",
-    title: "Name the hand",
-    text: "When you are ready, take one suspect and one exhibit to the accusation page. The Ministry will accept only evidence you have actually filed.",
+    icon: "id" as const,
+    title: "Level Passport",
+    kicker: "A placement that follows you",
+    body: "A five-question placement, your Sejong Korean book, a TOPIK estimate, interests and availability — the things a good match actually needs.",
+    detail: "Level 1–6 · KSI book 1–8 · guardian consent for 15–17",
+  },
+  {
+    icon: "cards" as const,
+    title: "Daily Practice",
+    kicker: "Corrections become cards",
+    body: "Every correction can become a flashcard. Review with Again, Hard, Good or Easy; the scheduler moves the due date and keeps the habit small.",
+    detail: "Spaced repetition · starter deck · Hangul lab",
+  },
+  {
+    icon: "calendar" as const,
+    title: "Culture Sessions",
+    kicker: "A room with a time on it",
+    body: "Seeded culture sessions with CAT/KST times, capacity, RSVP and a real Jitsi room. KSI-only rooms lock unless the student is currently enrolled.",
+    detail: "Open rooms · KSI-only rooms · past-session summaries",
+  },
+];
+
+const supporting = [
+  {
+    icon: "book" as const,
+    title: "Correction Notebook",
+    body: "Every saved correction in one place, with tags, word diff and a weekly summary.",
+  },
+  {
+    icon: "mic" as const,
+    title: "Voice & Pronunciation",
+    body: "Record a voice note in the browser, play it back, and hear the corrected phrase.",
+  },
+  {
+    icon: "users" as const,
+    title: "Community Board",
+    body: "Short posts, native corrections, a prompt of the day, and a lounge only current KSI students can see.",
+  },
+  {
+    icon: "flame" as const,
+    title: "Streaks & Badges",
+    body: "A light weekly streak in the shell and on the home page. No guilt mechanics.",
+  },
+  {
+    icon: "shield" as const,
+    title: "Trust & Safety",
+    body: "A 15+ gate, guardian consent, clear rules, and local report and block actions.",
+  },
+];
+
+const roles = [
+  {
+    role: "Learner",
+    assigned: "Sejong Ieum team",
+    can: "Open community, weekly match, practice, open sessions",
+    tone: "blue" as const,
+  },
+  {
+    role: "Buddy",
+    assigned: "Team, after verification",
+    can: "Learner matches, corrections, open sessions",
+    tone: "red" as const,
+  },
+  {
+    role: "Moderator",
+    assigned: "Admin",
+    can: "Reports, KSI enrolment review",
+    tone: "gold" as const,
+  },
+  {
+    role: "Admin",
+    assigned: "Existing admin",
+    can: "Role assignment, enrolment verification, moderation",
+    tone: "gray" as const,
   },
 ];
 
@@ -30,271 +111,547 @@ export default function HomePage() {
       <SiteHeader />
 
       <main>
-        <section className="relative isolate overflow-hidden border-b border-line">
-          <Image
-            src="/images/night.jpg"
-            alt="The Ministry of Records at night in heavy rain, a single window lit on the seventh floor"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center opacity-60"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-night/70 via-night/85 to-night" />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "radial-gradient(90% 70% at 15% 5%, rgba(198,164,99,0.14), transparent 60%)",
-            }}
-          />
-          <div className="relative mx-auto max-w-6xl px-5 pb-16 pt-16 sm:px-8 sm:pt-24 lg:pb-24 lg:pt-28">
-            <div className="max-w-3xl animate-fade-up">
-              <p className="mono-label flex items-center gap-3 text-brass/90">
-                <span className="h-px w-8 bg-brass/60" />
-                Case 41-K · Opened 9 November
+        {/* Hero */}
+        <section className="relative overflow-hidden">
+          <div className="pointer-events-none absolute -right-24 top-10 hidden select-none font-korean text-[18rem] leading-none text-sejong/[0.045] lg:block">
+            이음
+          </div>
+          <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-16 pt-14 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:pb-24 lg:pt-20">
+            <div className="relative animate-fade-up">
+              <p className="eyebrow flex items-center gap-2.5">
+                <span className="h-px w-8 bg-sejong/40" />
+                A free practice layer for Korean learners
               </p>
-
-              <h1 className="mt-6 font-display text-[3.5rem] font-light leading-[0.86] tracking-[-0.025em] text-bone sm:text-[5.4rem] lg:text-[6.8rem]">
-                The <span className="italic text-brass">Quiet</span>
+              <h1 className="mt-6 max-w-xl font-display text-[3.35rem] leading-[0.98] tracking-[-0.03em] text-ink sm:text-[4.6rem] lg:text-[5.15rem]">
+                One real
                 <br />
-                Floor
+                <span className="text-sejong">conversation</span>
+                <br />
+                a week. In Korean.
               </h1>
-
-              <p className="mt-7 max-w-2xl font-serif text-lg leading-relaxed text-bone/80 sm:text-xl">
-                {site.tagline}
+              <p className="mt-6 max-w-lg text-[1.02rem] leading-relaxed text-gray">
+                Match with a Korean speaker, get kind corrections, and turn every mistake into
+                daily practice. Built for learners who want to use the language, not just collect
+                lessons.
+              </p>
+              <p className="mt-3 max-w-lg font-korean text-sm leading-relaxed text-muted">
+                매주 한 번, 진짜 한국어로. 실수는 기록되고, 기록은 연습이 됩니다.
               </p>
 
-              <p className="mt-5 max-w-xl text-sm leading-relaxed text-muted">{site.promise}</p>
-
-              <div className="mt-9 flex flex-wrap items-center gap-3">
-                <Link href="/story/the-seventh-floor" className="btn btn-brass px-6 py-4">
-                  Read chapter one
-                  <Icon name="arrowRight" size={15} />
+              <div className="mt-8 flex flex-wrap items-center gap-2.5">
+                <Link href="/demo" className="btn btn-primary px-6 py-3.5">
+                  Try the demo as Aline
+                  <Icon name="arrowRight" size={14} />
                 </Link>
-                <Link href="/case" className="btn btn-ghost px-5 py-4">
-                  See the exhibits
+                <Link href="/onboarding" className="btn btn-secondary px-5 py-3.5">
+                  Build your passport
                 </Link>
               </div>
 
-              <div className="mt-12 grid max-w-lg grid-cols-2 gap-x-8 gap-y-6 border-t border-line pt-7 sm:grid-cols-4">
-                {site.facts.map((fact) => (
-                  <div key={fact.label}>
-                    <p className="font-display text-3xl leading-none text-brass">{fact.value}</p>
-                    <p className="mono-label mt-2 text-[0.55rem]">{fact.label}</p>
+              <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.72rem] font-medium text-muted">
+                <span className="inline-flex items-center gap-1.5">
+                  <Icon name="check" size={13} className="text-sejong" /> No sign-up in the demo
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Icon name="check" size={13} className="text-sejong" /> 15+ with guardian consent under 18
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Icon name="check" size={13} className="text-sejong" /> Free for learners and buddies
+                </span>
+              </div>
+            </div>
+
+            {/* Match card */}
+            <div className="relative animate-fade-up [animation-delay:120ms]">
+              <div className="absolute -left-4 -top-4 hidden h-24 w-24 rounded-full border border-sejong/15 sm:block" />
+              <div className="relative rounded-[1.75rem] border border-line bg-white/80 p-5 shadow-[0_30px_70px_-45px_rgba(27,31,36,0.45)] sm:p-6">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="eyebrow">Week 14 · Ieum Match</p>
+                    <p className="mt-1 text-sm font-semibold text-ink">Aline &amp; Jiwon</p>
+                  </div>
+                  <Badge tone="green">
+                    <Icon name="check" size={11} /> 92% fit
+                  </Badge>
+                </div>
+
+                <div className="mt-5 flex items-center gap-4">
+                  <Avatar profile={aline} size="lg" />
+                  <div className="flex-1 border-y border-line py-3 text-center">
+                    <p className="font-display text-2xl leading-none text-sejong">92</p>
+                    <p className="mt-1 text-[0.58rem] font-semibold tracking-[0.16em] text-muted uppercase">
+                      match score
+                    </p>
+                  </div>
+                  <Avatar profile={jiwon} size="lg" />
+                </div>
+
+                <div className="mt-5 space-y-2.5">
+                  {[
+                    "Saturday morning is free for both of you",
+                    "You both chose cooking, history and language exchange",
+                    "Aline is in Sejong Korean 2; Jiwon volunteers at level 2–3",
+                  ].map((reason) => (
+                    <div key={reason} className="flex items-start gap-2.5 text-[0.78rem] leading-relaxed text-gray">
+                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sejong/50" />
+                      {reason}
+                    </div>
+                  ))}
+                </div>
+
+                <div className="mt-5 flex items-center justify-between rounded-xl bg-paper-2/70 px-3.5 py-3">
+                  <div>
+                    <p className="text-[0.62rem] font-semibold tracking-[0.12em] text-muted uppercase">
+                      Next conversation
+                    </p>
+                    <p className="mt-1 text-sm font-semibold text-ink">Saturday · 19:00 KST</p>
+                  </div>
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-sejong text-white">
+                    <Icon name="video" size={16} />
+                  </span>
+                </div>
+
+                <div className="mt-4 rounded-xl border border-[#CFE0D5] bg-[#F4F9F5] p-3.5">
+                  <div className="flex items-center justify-between">
+                    <p className="text-[0.6rem] font-semibold tracking-[0.12em] text-[#2F6B4F] uppercase">
+                      Correction of the week
+                    </p>
+                    <Badge tone="green">Grammar</Badge>
+                  </div>
+                  <p className="mt-2 font-korean text-sm leading-relaxed text-ink">
+                    <del className="rounded bg-[#F7E8EC] px-0.5 text-red/70">문을 닫았어요</del>{" "}
+                    <span className="text-muted">→</span>{" "}
+                    <ins className="rounded bg-[#DDEFE2] px-0.5 font-medium text-[#2F6B4F] no-underline">
+                      문이 닫혀 있었어요
+                    </ins>
+                  </p>
+                  <p className="mt-1.5 text-[0.72rem] leading-relaxed text-[#4C6B58]">
+                    “The door was closed,” not “someone closed the door.”
+                  </p>
+                </div>
+              </div>
+
+              <div className="absolute -bottom-5 -right-3 hidden rounded-2xl border border-line bg-paper px-4 py-3 shadow-lg sm:block">
+                <p className="text-[0.6rem] font-semibold tracking-[0.14em] text-muted uppercase">
+                  This week
+                </p>
+                <p className="mt-1 flex items-center gap-1.5 text-sm font-semibold text-ink">
+                  <Icon name="flame" size={14} className="text-red" /> 6-week streak
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Premise */}
+        <section className="border-y border-line bg-white/45">
+          <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-20">
+            <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+              <div>
+                <p className="eyebrow">Why another Korean app?</p>
+                <h2 className="mt-4 max-w-md font-display text-3xl leading-[1.08] text-ink sm:text-[2.6rem]">
+                  Most apps teach you Korean. They don’t give you a Korean.
+                </h2>
+              </div>
+              <div className="grid gap-3 sm:grid-cols-3">
+                {[
+                  {
+                    icon: "book" as const,
+                    title: "Lessons end",
+                    body: "You finish the unit and close the app. Nobody is waiting to hear the sentence out loud.",
+                  },
+                  {
+                    icon: "chat" as const,
+                    title: "Corrections vanish",
+                    body: "A kind stranger fixes your sentence in a chat, then the chat scrolls away.",
+                  },
+                  {
+                    icon: "cards" as const,
+                    title: "Practice drifts",
+                    body: "Without a small, specific next step, the habit lasts a fortnight.",
+                  },
+                ].map((item) => (
+                  <div key={item.title} className="rounded-2xl border border-line bg-paper p-5">
+                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-sejong-tint text-sejong">
+                      <Icon name={item.icon} size={16} />
+                    </span>
+                    <h3 className="mt-4 font-display text-xl text-ink">{item.title}</h3>
+                    <p className="mt-2 text-[0.82rem] leading-relaxed text-gray">{item.body}</p>
                   </div>
                 ))}
               </div>
             </div>
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 rounded-2xl border border-line bg-paper-2/60 px-5 py-4 text-sm text-gray">
+              <span className="font-semibold text-ink">So we built the layer after the lesson:</span>
+              <span className="inline-flex items-center gap-1.5">
+                <Icon name="spark" size={14} className="text-sejong" /> one match
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Icon name="chat" size={14} className="text-sejong" /> one conversation
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Icon name="cards" size={14} className="text-sejong" /> one correction kept
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Icon name="reset" size={14} className="text-sejong" /> repeat next week
+              </span>
+            </div>
           </div>
         </section>
 
-        <div className="border-b border-line bg-night-soft">
-          <div className="mx-auto max-w-6xl px-5 py-6 sm:px-8">
-            <ContinueReading />
-          </div>
-        </div>
-
-        <section className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
-          <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
-            <div>
-              <p className="mono-label text-brass/80">The premises</p>
-              <h2 className="mt-5 max-w-xl font-display text-4xl font-light leading-[1.02] text-bone sm:text-5xl">
-                A ministry files everything except the truth.
-              </h2>
-              <div className="mt-6 max-w-xl space-y-4 font-serif text-[1.02rem] leading-relaxed text-bone/75">
-                <p>
-                  The Archive of Closed Cases occupies the seventh floor of the Ministry of
-                  Records: ninety-one years of files, each one a life the department has finished
-                  with. Nobody goes up there after six, which is why the Undersecretary chose it.
-                </p>
-                <p>
-                  He was found at twenty minutes to midnight, face down at the bottom of the spiral
-                  stair, his watch stopped at nineteen minutes past eleven and his spectacles three
-                  floors above his body. The certificate was signed by one o&apos;clock. The word in
-                  the memos is <em>misadventure</em>.
-                </p>
-                <p>
-                  You have a letter from the Auditor General, a satchel, and until Thursday. Every
-                  closed case in this building would prefer to stay closed.
-                </p>
-              </div>
-              <div className="mt-8 flex flex-wrap items-center gap-5">
-                <Link
-                  href="/story/the-seventh-floor"
-                  className="mono-label flex items-center gap-2 text-bone hover:text-brass"
-                >
-                  <span className="h-px w-6 bg-brass/60" />
-                  Begin with the scene report
-                </Link>
-                <span className="stamp">Do not remove from the building</span>
-              </div>
-            </div>
-
-            <figure className="frame">
-              <div className="relative aspect-[4/3] overflow-hidden">
-                <Image
-                  src="/images/archive.jpg"
-                  alt="Rolling shelves of closed case files in a dim archive, one hanging bulb"
-                  fill
-                  sizes="(min-width: 1024px) 45vw, 100vw"
-                  className="object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-night/70 via-transparent to-transparent" />
-                <span className="absolute bottom-3 left-3 bg-night/70 px-2 py-1 font-mono text-[0.55rem] uppercase tracking-[0.16em] text-bone/70">
-                  Seventh floor · 10 Nov · 08:55
+        {/* How it works */}
+        <section id="how" className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
+          <SectionHeading
+            eyebrow="How it works"
+            title="A small loop, designed to survive a busy week."
+            lead="No streak guilt and no infinite feed. Three steps, one hour, and something concrete to practise before the next call."
+          />
+          <div className="mt-10 grid gap-4 md:grid-cols-3">
+            {[
+              {
+                n: "01",
+                title: "Build your passport",
+                body: "A five-question placement, your age gate, role, interests and availability. Under 18 adds a guardian consent step. Everything is stored locally in this demo.",
+                link: { href: "/onboarding", label: "Build a passport" },
+              },
+              {
+                n: "02",
+                title: "Meet your match",
+                body: "One learner with one buddy, with the score and the reasons visible. Availability, level and interests all count. Accept the match and open the conversation.",
+                link: { href: "/demo", label: "See a match" },
+              },
+              {
+                n: "03",
+                title: "Turn the call into practice",
+                body: "Text, voice notes or a Jitsi room. Every correction can become a flashcard, and the scheduler tells you what to review tomorrow.",
+                link: { href: "/practice", label: "Open the practice" },
+              },
+            ].map((step) => (
+              <article key={step.n} className="relative flex flex-col rounded-2xl border border-line bg-white/60 p-6">
+                <span className="font-mono text-[0.7rem] font-medium tracking-[0.14em] text-sejong/60">
+                  {step.n}
                 </span>
-              </div>
-              <figcaption className="flex items-start justify-between gap-4 px-2 pb-1 pt-3">
-                <p className="font-mono text-[0.55rem] uppercase leading-relaxed tracking-[0.14em] text-muted/70">
-                  Archive of Closed Cases, photographed for the file
-                </p>
-                <p className="stamp shrink-0">Exhibit 01</p>
-              </figcaption>
-            </figure>
+                <h3 className="mt-4 font-display text-2xl text-ink">{step.title}</h3>
+                <p className="mt-3 flex-1 text-[0.85rem] leading-relaxed text-gray">{step.body}</p>
+                <Link
+                  href={step.link.href}
+                  className="mt-5 inline-flex items-center gap-1.5 text-[0.78rem] font-semibold text-sejong hover:text-sejong-deep"
+                >
+                  {step.link.label}
+                  <Icon name="arrowRight" size={13} />
+                </Link>
+              </article>
+            ))}
           </div>
         </section>
 
-        <section className="border-y border-line bg-night-soft">
-          <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8">
-            <div className="flex flex-wrap items-end justify-between gap-6">
-              <div>
-                <p className="mono-label text-brass/80">How the file works</p>
-                <h2 className="mt-4 font-display text-3xl font-light text-bone sm:text-4xl">
-                  Three ways to fall down a stair.
-                </h2>
-              </div>
-              <p className="max-w-sm text-sm leading-relaxed text-muted">
-                This is a story you carry. What you read is filed, and what you file is what you
-                may bring to the accusation.
+        {/* The loop visual */}
+        <section className="border-y border-line bg-white/45">
+          <div className="mx-auto grid max-w-6xl gap-10 px-5 py-20 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+            <div>
+              <p className="eyebrow">The loop</p>
+              <h2 className="mt-4 max-w-lg font-display text-3xl leading-[1.08] text-ink sm:text-[2.6rem]">
+                A correction is only useful if it comes back.
+              </h2>
+              <p className="mt-4 max-w-lg text-[0.98rem] leading-relaxed text-gray">
+                Jiwon fixes one sentence in the conversation. The fix enters the notebook with the
+                reason, becomes a card in the practice deck, and returns on a schedule. The next
+                call starts with the thing you got wrong last time.
               </p>
+              <div className="mt-7 space-y-3">
+                {[
+                  ["Conversation", "Aline writes: 문을 닫았어요."],
+                  ["Correction", "Jiwon changes it to 문이 닫혀 있었어요 and explains why."],
+                  ["Notebook", "The correction is saved with the grammar tag and word diff."],
+                  ["Practice", "Again / Hard / Good / Easy moves the card’s due date."],
+                ].map(([label, body], index) => (
+                  <div key={label} className="flex items-start gap-3">
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sejong text-[0.65rem] font-semibold text-white">
+                      {index + 1}
+                    </span>
+                    <div>
+                      <p className="text-sm font-semibold text-ink">{label}</p>
+                      <p className="text-[0.8rem] leading-relaxed text-gray">{body}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="space-y-4">
+              <CorrectionCard correction={seedCorrection} authorName="Jiwon" compact />
+              <div className="rounded-2xl border border-line bg-paper p-5">
+                <div className="flex items-center justify-between">
+                  <p className="eyebrow">Due today · Practice</p>
+                  <Badge tone="red">3 cards</Badge>
+                </div>
+                <p className="mt-4 font-korean text-lg text-ink">문이 닫혀 있었어요</p>
+                <p className="mt-1 text-sm text-gray">The door was closed</p>
+                <div className="mt-4 grid grid-cols-4 gap-2">
+                  {["Again", "Hard", "Good", "Easy"].map((rating) => (
+                    <span
+                      key={rating}
+                      className={`rounded-lg border px-2 py-2 text-center text-[0.65rem] font-semibold ${
+                        rating === "Good"
+                          ? "border-sejong bg-sejong text-white"
+                          : "border-line bg-white text-gray"
+                      }`}
+                    >
+                      {rating}
+                    </span>
+                  ))}
+                </div>
+                <div className="mt-4 flex items-center justify-between text-[0.68rem] text-muted">
+                  <span>Interval · 1 day</span>
+                  <span>Next review · tomorrow</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Features */}
+        <section id="features" className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
+          <SectionHeading
+            eyebrow="The product"
+            title="Five core features. Five supporting ones."
+            lead="Everything here runs in the demo without an account, a paid API or a backend. The production path is documented in the README."
+          />
+
+          <div className="mt-10 grid gap-4 md:grid-cols-2">
+            {coreFeatures.map((feature, index) => (
+              <article
+                key={feature.title}
+                className={`rounded-2xl border border-line bg-white/60 p-6 ${
+                  index === 0 ? "md:col-span-2 md:grid md:grid-cols-[0.8fr_1.2fr] md:items-center md:gap-8" : ""
+                }`}
+              >
+                <div>
+                  <div className="flex items-center gap-3">
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-sejong-tint text-sejong">
+                      <Icon name={feature.icon} size={18} />
+                    </span>
+                    <span className="text-[0.62rem] font-semibold tracking-[0.14em] text-muted uppercase">
+                      {feature.kicker}
+                    </span>
+                  </div>
+                  <h3 className="mt-4 font-display text-2xl text-ink">{feature.title}</h3>
+                </div>
+                <div>
+                  <p className="mt-3 text-[0.88rem] leading-relaxed text-gray md:mt-0">{feature.body}</p>
+                  <p className="mt-3 text-[0.7rem] font-medium tracking-[0.04em] text-sejong/80">
+                    {feature.detail}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            {supporting.map((item) => (
+              <div key={item.title} className="rounded-2xl border border-line bg-paper-2/40 p-4">
+                <Icon name={item.icon} size={16} className="text-sejong" />
+                <h3 className="mt-3 text-sm font-semibold text-ink">{item.title}</h3>
+                <p className="mt-1.5 text-[0.74rem] leading-relaxed text-gray">{item.body}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Access */}
+        <section id="access" className="border-y border-line bg-white/45">
+          <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
+            <SectionHeading
+              eyebrow="Access model"
+              title="Open to learners. Assigned roles. KSI spaces that stay closed."
+              lead="The platform is open to learners 15+, but it is not role-free. KSI-only rooms and the KSI lounge need a verified, currently active enrolment — not just a past course."
+            />
+
+            <div className="mt-10 grid gap-5 lg:grid-cols-[1.15fr_0.85fr]">
+              <div className="overflow-hidden rounded-2xl border border-line bg-paper">
+                <div className="grid grid-cols-[0.8fr_1fr_1.4fr] gap-4 border-b border-line bg-paper-2/70 px-4 py-3 text-[0.6rem] font-semibold tracking-[0.14em] text-muted uppercase sm:px-5">
+                  <span>Role</span>
+                  <span>Assigned by</span>
+                  <span>Can use</span>
+                </div>
+                {roles.map((item) => (
+                  <div
+                    key={item.role}
+                    className="grid grid-cols-[0.8fr_1fr_1.4fr] items-start gap-4 border-b border-line/70 px-4 py-4 last:border-0 sm:px-5"
+                  >
+                    <Badge tone={item.tone}>{item.role}</Badge>
+                    <p className="text-[0.76rem] leading-relaxed text-gray">{item.assigned}</p>
+                    <p className="text-[0.76rem] leading-relaxed text-gray">{item.can}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="rounded-2xl border border-sejong/20 bg-sejong-tint/60 p-6">
+                <div className="flex items-center gap-2">
+                  <Icon name="lock" size={16} className="text-sejong" />
+                  <p className="text-[0.65rem] font-semibold tracking-[0.14em] text-sejong uppercase">
+                    KSI-only access
+                  </p>
+                </div>
+                <p className="mt-3 text-sm leading-relaxed text-gray">
+                  A learner unlocks KSI rooms and the KSI lounge only when all three are true:
+                </p>
+                <ol className="mt-4 space-y-3">
+                  {[
+                    "ksi_status is active on the profile",
+                    "a ksi_enrollments row is verified",
+                    "today is inside the course term",
+                  ].map((item, index) => (
+                    <li key={item} className="flex items-start gap-2.5 text-[0.8rem] text-ink">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white text-[0.6rem] font-semibold text-sejong">
+                        {index + 1}
+                      </span>
+                      {item}
+                    </li>
+                  ))}
+                </ol>
+                <p className="mt-4 border-t border-sejong/15 pt-3 text-[0.72rem] leading-relaxed text-gray">
+                  A finished term loses access. Being a past student is not enough. In the demo,
+                  Aline is verified and Eric is pending; the Passport has a preview switch for both
+                  sides.
+                </p>
+                <Link href="/demo" className="btn btn-secondary mt-5 w-full px-4 py-2.5">
+                  See both sides in the demo
+                  <Icon name="arrowRight" size={13} />
+                </Link>
+              </div>
             </div>
 
-            <div className="mt-10 grid gap-px border border-line bg-line md:grid-cols-3">
-              {steps.map((step) => (
-                <div key={step.n} className="bg-night p-6 sm:p-8">
-                  <p className="font-mono text-xs text-brass/70">{step.n}</p>
-                  <h3 className="mt-4 font-display text-2xl font-medium text-bone">{step.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted">{step.text}</p>
+            <div className="mt-5 grid gap-3 sm:grid-cols-3">
+              {[
+                ["Learner", "Aline · verified KSI student", "Rwanda · Sejong Korean 2", "blue"],
+                ["Buddy", "Jiwon · verified volunteer", "Seoul · level 2–3", "red"],
+                ["Pending", "Eric · KSI enrolment pending", "Rwanda · Sejong Korean 1", "gold"],
+              ].map(([role, name, detail, tone]) => (
+                <div key={role} className="flex items-center gap-3 rounded-2xl border border-line bg-paper p-4">
+                  <span
+                    className={`flex h-9 w-9 items-center justify-center rounded-full text-[0.6rem] font-semibold ${
+                      tone === "blue"
+                        ? "bg-sejong-tint text-sejong"
+                        : tone === "red"
+                          ? "bg-red-tint text-red"
+                          : "bg-[#FBF1DC] text-[#7A5A12]"
+                    }`}
+                  >
+                    {role === "Learner" ? "L" : role === "Buddy" ? "B" : "P"}
+                  </span>
+                  <div>
+                    <p className="text-sm font-semibold text-ink">{name}</p>
+                    <p className="text-[0.7rem] text-muted">{detail}</p>
+                  </div>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
+        {/* Safety */}
         <section className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
-          <div className="flex flex-wrap items-end justify-between gap-6">
+          <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
             <div>
-              <p className="mono-label text-brass/80">The file</p>
-              <h2 className="mt-4 font-display text-4xl font-light text-bone sm:text-5xl">
-                Eight chapters
+              <p className="eyebrow">Trust & safety</p>
+              <h2 className="mt-4 max-w-md font-display text-3xl leading-[1.08] text-ink sm:text-[2.6rem]">
+                A language exchange needs a door that closes.
               </h2>
-            </div>
-            <Link href="/story" className="btn btn-ghost px-5 py-3">
-              All chapters
-              <Icon name="arrowRight" size={14} />
-            </Link>
-          </div>
-
-          <div className="mt-8 border-y border-line">
-            {chapters.map((chapter) => (
-              <Link
-                key={chapter.slug}
-                href={`/story/${chapter.slug}`}
-                className="group flex items-center gap-5 border-b border-line/70 py-5 last:border-0 transition-colors hover:bg-panel/50 sm:gap-8 sm:px-2"
-              >
-                <span className="w-6 shrink-0 font-mono text-[0.7rem] text-brass/70">
-                  {String(chapter.number).padStart(2, "0")}
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block font-display text-xl font-medium text-bone transition-colors group-hover:text-brass sm:text-2xl">
-                    {chapter.title}
-                  </span>
-                  <span className="mono-label mt-1 block text-[0.55rem]">{chapter.kicker}</span>
-                </span>
-                <Icon
-                  name="arrowRight"
-                  size={16}
-                  className="shrink-0 text-muted/60 transition group-hover:translate-x-1 group-hover:text-brass"
-                />
-              </Link>
-            ))}
-          </div>
-        </section>
-
-        <section className="border-y border-line bg-night-soft">
-          <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
-            <div className="flex flex-wrap items-end justify-between gap-6">
-              <div>
-                <p className="mono-label text-brass/80">Five alibis</p>
-                <h2 className="mt-4 font-display text-4xl font-light text-bone sm:text-5xl">
-                  The people on the seventh floor
-                </h2>
-              </div>
-              <Link href="/suspects" className="btn btn-ghost px-5 py-3">
-                Read the dossiers
-                <Icon name="arrowRight" size={14} />
+              <p className="mt-4 max-w-md text-[0.98rem] leading-relaxed text-gray">
+                This is a product policy demo, not legal advice. The rules are written for a 15+
+                audience, with extra consent for minors, clear contact boundaries, and a local
+                report and block flow you can try.
+              </p>
+              <Link href="/safety" className="btn btn-secondary mt-6 px-5 py-3">
+                Read the safety rules
+                <Icon name="arrowRight" size={13} />
               </Link>
             </div>
-
-            <div className="mt-10 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
-              {suspects.map((person) => (
-                <Link
-                  key={person.id}
-                  href="/suspects"
-                  className="group bg-night p-5 transition-colors hover:bg-panel"
-                >
-                  <span className="flex h-12 w-12 items-center justify-center rounded-full border border-brass/30 font-display text-base text-brass transition-colors group-hover:border-brass">
-                    {person.initials}
+            <div className="grid gap-3 sm:grid-cols-2">
+              {[
+                {
+                  icon: "shield" as const,
+                  title: "15+ gate",
+                  body: "Under 18 needs guardian confirmation during onboarding. The demo records it locally.",
+                },
+                {
+                  icon: "lock" as const,
+                  title: "Private by link",
+                  body: "Calls are private-by-link, not a public room. For production, use a Jitsi deployment you control.",
+                },
+                {
+                  icon: "alert" as const,
+                  title: "No money, no pressure",
+                  body: "The rules page covers contact details, money, consent, reporting and minors.",
+                },
+                {
+                  icon: "flag" as const,
+                  title: "Report and block",
+                  body: "Report or block from the conversation and passport. The demo stores the action locally.",
+                },
+              ].map((item) => (
+                <div key={item.title} className="rounded-2xl border border-line bg-white/60 p-5">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-red-tint text-red">
+                    <Icon name={item.icon} size={16} />
                   </span>
-                  <h3 className="mt-4 font-display text-lg font-medium leading-tight text-bone">
-                    {person.name}
-                  </h3>
-                  <p className="mono-label mt-2 text-[0.5rem] leading-relaxed">{person.role}</p>
-                  <p className="mt-3 line-clamp-3 text-xs leading-relaxed text-muted">
-                    {person.alibi}
-                  </p>
-                </Link>
+                  <h3 className="mt-3 text-sm font-semibold text-ink">{item.title}</h3>
+                  <p className="mt-1.5 text-[0.76rem] leading-relaxed text-gray">{item.body}</p>
+                </div>
               ))}
             </div>
           </div>
         </section>
 
-        <section className="mx-auto max-w-4xl px-5 py-24 text-center sm:px-8">
-          <p className="mono-label text-brass/80">Odile Brandt · Minister of Records</p>
-          <blockquote className="mt-7 font-display text-3xl font-light italic leading-[1.25] text-bone sm:text-[2.7rem]">
-            &ldquo;The truth is a luxury, and it is paid for by the poor.&rdquo;
-          </blockquote>
-          <p className="mt-6 font-mono text-[0.6rem] uppercase tracking-[0.18em] text-muted/70">
-            Interview, 12 November. The Minister resigned on Friday.
-          </p>
+        {/* Quote */}
+        <section className="border-y border-line bg-sejong text-white">
+          <div className="mx-auto max-w-4xl px-5 py-16 text-center sm:px-8">
+            <Icon name="quote" size={24} className="mx-auto text-white/50" />
+            <blockquote className="mt-6 font-display text-2xl leading-[1.35] sm:text-[2.1rem]">
+              “I stopped waiting until I was ready. I started with one conversation, one correction,
+              and one card on the bus.”
+            </blockquote>
+            <div className="mt-6 flex items-center justify-center gap-3">
+              <Avatar profile={aline} size="sm" className="border-white/30 bg-white/10 text-white" />
+              <div className="text-left">
+                <p className="text-sm font-semibold">Aline Uwase</p>
+                <p className="text-[0.7rem] text-white/60">Learner · Kigali</p>
+              </div>
+            </div>
+          </div>
         </section>
 
-        <section className="mx-auto max-w-6xl px-5 pb-8 sm:px-8">
-          <div className="relative overflow-hidden border border-line bg-panel px-6 py-14 text-center sm:px-12">
-            <div
-              className="absolute inset-0 opacity-40"
-              style={{
-                background:
-                  "radial-gradient(60% 100% at 50% 0%, rgba(198,164,99,0.14), transparent 70%)",
-              }}
-            />
+        {/* Final CTA */}
+        <section className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
+          <div className="relative overflow-hidden rounded-[2rem] border border-line bg-paper-2/70 px-6 py-14 text-center sm:px-12">
+            <div className="pointer-events-none absolute inset-0 paper-grid opacity-40" />
             <div className="relative mx-auto max-w-2xl">
-              <p className="mono-label">The audit closes Thursday</p>
-              <h2 className="mt-5 font-display text-4xl font-light leading-tight text-bone sm:text-5xl">
-                Thirteen exhibits. One hand.
+              <LogoMark className="mx-auto h-12 w-12" />
+              <p className="eyebrow mt-5">The next conversation is the practice</p>
+              <h2 className="mt-4 font-display text-3xl leading-[1.05] text-ink sm:text-[3.1rem]">
+                Start with one real conversation.
               </h2>
-              <p className="mt-5 text-sm leading-relaxed text-muted">
-                Start at the seventh floor. The Ministry has already written the ending, and it
-                would like you to sign it.
+              <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-gray">
+                The demo signs you in as Aline, a level-2 learner in Kigali, matched with Jiwon in
+                Seoul. You can switch to Jiwon, preview the KSI lock, and reset the demo at any
+                time.
               </p>
-              <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-                <Link href="/story/the-seventh-floor" className="btn btn-brass px-6 py-4">
-                  Open the file
-                  <Icon name="arrowRight" size={15} />
+              <div className="mt-7 flex flex-wrap justify-center gap-2.5">
+                <Link href="/demo" className="btn btn-primary px-6 py-3.5">
+                  Open the demo
+                  <Icon name="arrowRight" size={14} />
                 </Link>
-                <Link href="/accuse" className="btn btn-ghost px-5 py-4">
-                  I know who did it
+                <Link href="/onboarding" className="btn btn-secondary px-5 py-3.5">
+                  Build your passport
                 </Link>
+              </div>
+              <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[0.7rem] text-muted">
+                <span>Free</span>
+                <span className="h-1 w-1 rounded-full bg-line" />
+                <span>15+</span>
+                <span className="h-1 w-1 rounded-full bg-line" />
+                <span>No backend in the demo</span>
+                <span className="h-1 w-1 rounded-full bg-line" />
+                <span>localStorage only</span>
               </div>
             </div>
           </div>

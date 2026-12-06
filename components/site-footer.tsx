@@ -1,58 +1,62 @@
 import Link from "next/link";
-import { Seal } from "@/components/seal";
+import { Logo } from "@/components/logo";
 
 const columns = [
   {
-    title: "The case",
+    title: "The practice",
     links: [
-      { href: "/story", label: "Eight chapters" },
-      { href: "/case", label: "The exhibits" },
-      { href: "/suspects", label: "The suspects" },
-      { href: "/timeline", label: "The ninth of November" },
+      { href: "/#how", label: "How it works" },
+      { href: "/#features", label: "Five core features" },
+      { href: "/#access", label: "Roles and KSI spaces" },
+      { href: "/onboarding", label: "Build your passport" },
     ],
   },
   {
-    title: "The file",
+    title: "The spaces",
     links: [
-      { href: "/story/the-seventh-floor", label: "Start at chapter one" },
-      { href: "/accuse", label: "Name the hand" },
-      { href: "/case", label: "Case board 41-K" },
+      { href: "/demo", label: "Open the demo" },
+      { href: "/sessions", label: "Culture sessions" },
+      { href: "/community", label: "Community board" },
+      { href: "/practice", label: "Daily practice" },
+    ],
+  },
+  {
+    title: "Trust",
+    links: [
+      { href: "/safety", label: "Safety and rules" },
+      { href: "/safety#minors", label: "Under 18" },
+      { href: "/safety#privacy", label: "Privacy" },
+      { href: "/safety#report", label: "Report and block" },
     ],
   },
 ];
 
 export function SiteFooter() {
   return (
-    <footer className="mt-24 border-t border-line bg-night-soft">
+    <footer className="border-t border-line bg-paper-2/60">
       <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8">
-        <div className="grid gap-12 md:grid-cols-[1.5fr_1fr_1fr]">
+        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
-            <div className="flex items-center gap-3">
-              <Seal className="h-8 w-8 text-brass" />
-              <div className="leading-none">
-                <p className="font-display text-xl font-semibold text-bone">The Quiet Floor</p>
-                <p className="mono-label mt-1.5 text-[0.5rem]">Ministry of Records · File 41-K</p>
-              </div>
-            </div>
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted">
-              An interactive murder mystery, told in eight chapters and thirteen exhibits. Read,
-              collect, and accuse — the file remembers what you have seen.
+            <Logo />
+            <p className="mt-5 max-w-xs text-sm leading-relaxed text-gray">
+              One real conversation a week, kind corrections, and a practice habit that keeps
+              going after the call ends.
             </p>
-            <p className="mt-5 max-w-sm text-xs leading-relaxed text-muted/60">
-              A work of fiction. The Ministry of Records, the Kestrel Quarter, and every person in
-              this file are invented. Any resemblance to a real ministry is the point.
+            <p className="mt-4 max-w-xs text-xs leading-relaxed text-muted">
+              Free for learners and buddies. No ads, no paywall, no paid API needed for this demo.
             </p>
           </div>
-
           {columns.map((column) => (
             <div key={column.title}>
-              <p className="mono-label text-brass/80">{column.title}</p>
+              <p className="text-[0.65rem] font-semibold tracking-[0.16em] text-ink uppercase">
+                {column.title}
+              </p>
               <ul className="mt-4 space-y-2.5">
                 {column.links.map((link) => (
                   <li key={`${column.title}-${link.label}`}>
                     <Link
                       href={link.href}
-                      className="link-underline text-sm text-bone/75 transition-colors hover:text-bone"
+                      className="text-[0.82rem] leading-relaxed text-gray transition hover:text-sejong"
                     >
                       {link.label}
                     </Link>
@@ -63,11 +67,15 @@ export function SiteFooter() {
           ))}
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-line pt-6 text-[0.7rem] text-muted/60 sm:flex-row sm:items-center sm:justify-between">
-          <span>© 1996 Ministry of Records. Extracts reproduced for the Auditor General.</span>
-          <span className="font-mono text-[0.6rem] uppercase tracking-[0.2em]">
-            Cases closed: 1,204,881 · Reopened: 1
-          </span>
+        <div className="mt-12 flex flex-col gap-3 border-t border-line pt-6 text-[0.7rem] leading-relaxed text-muted sm:flex-row sm:items-start sm:justify-between">
+          <p className="max-w-2xl">
+            © 2026 Sejong Ieum (working title). An independent project inspired by the King Sejong
+            Institute identity. Not affiliated with or endorsed by KSIF. Korean language names and
+            cultural references are used respectfully.
+          </p>
+          <p className="shrink-0 font-medium tracking-[0.1em] text-gray uppercase">
+            Made for practice, not for sale
+          </p>
         </div>
       </div>
     </footer>

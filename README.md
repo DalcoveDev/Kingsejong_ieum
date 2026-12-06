@@ -34,7 +34,7 @@ All personal data is stored in this browser's `localStorage`.
 | Route | What it does |
 |---|---|
 | `/demo` | Signs in as **Aline**, a level-2 learner in Kigali, matched with **Jiwon** in Seoul. Fastest way to see everything. |
-| `/onboarding` | Creates your own passport: age gate (15+), role, 5-question placement, interests, availability, guardian consent for 15–17. |
+| `/onboarding` | Creates your own passport: age gate (15+), role, 5-question placement, interests, availability, guardian consent for 15–17. Retaking the placement from the passport edits that profile in place (and keeps a verified KSI status). |
 
 You can reset the demo from **Passport → Reset demo data**.
 
@@ -114,8 +114,9 @@ and KSI posts through `has_active_ksi()`.
 
 - **Voice notes**: recorded in the chat composer, stored as a data URL in local state, playable
   inline. Capped at 45 seconds because the demo uses browser storage.
-- **Video/voice rooms**: `/call` embeds **Jitsi Meet** (`meet.jit.si`) in an iframe. No account,
-  no key, no meeting limit, no cost. "Voice only" starts with the camera muted.
+- **Video/voice rooms**: `/call` embeds **Jitsi Meet** in an iframe. The domain defaults to
+  `meet.jit.si` and can be changed with `NEXT_PUBLIC_JITSI_DOMAIN`. No account, no key, no
+  meeting limit, no cost. "Voice only" starts with the camera muted.
 - **Culture rooms**: each session links to its own Jitsi room.
 - **Speech**: Korean playback uses the browser's `SpeechSynthesis` (`ko-KR`), so no TTS bill.
 
@@ -209,7 +210,6 @@ lib/
   format.ts                Timezone / date / avatar helpers
   types.ts                 Shared types
 supabase/schema.sql        Starter schema + RLS policies
-PROJECT_BRIEF.md           Product brief, brand, 10 features, decisions
 ```
 
 ---
@@ -218,8 +218,8 @@ PROJECT_BRIEF.md           Product brief, brand, 10 features, decisions
 
 - Sejong Blue `#004C97`, Sejong Red `#8A1538`, Cool Gray `#63666A`, paper `#FAF7F2`.
 - The mark is an original ㅅ + ㅎ construction, not the official KSI symbol.
-- No official KSI/KSIF artwork or webfont is bundled. See the legal notes in
-  `PROJECT_BRIEF.md` §4.7.
+- No official KSI/KSIF artwork or webfont is bundled. The fonts here are Inter, Noto Sans KR
+  and Gowun Batang from Google Fonts.
 - The product name is **Sejong Ieum** as a working title; it should be reviewed before launch
   to avoid implying institutional endorsement.
 

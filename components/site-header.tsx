@@ -1,96 +1,86 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { Seal } from "@/components/seal";
-import { useCase } from "@/lib/case-state";
-import { chapters } from "@/lib/story";
+import { useState } from "react";
+import { Icon } from "@/components/icons";
+import { Logo } from "@/components/logo";
+import { useStore } from "@/lib/store";
 
 const links = [
-  { href: "/story", label: "Story" },
-  { href: "/case", label: "Exhibits" },
-  { href: "/suspects", label: "Suspects" },
-  { href: "/timeline", label: "Timeline" },
-  { href: "/accuse", label: "Accuse" },
+  { href: "/#how", label: "How it works" },
+  { href: "/#features", label: "The practice" },
+  { href: "/#access", label: "Access" },
+  { href: "/safety", label: "Safety" },
 ];
 
-function isActive(pathname: string, href: string) {
-  return pathname === href || pathname.startsWith(`${href}/`);
-}
-
 export function SiteHeader() {
-  const pathname = usePathname();
-  const { read, hydrated } = useCase();
-  const done = hydrated
-    ? read.filter((slug) => chapters.some((chapter) => chapter.slug === slug)).length
-    : 0;
+  const [open, setOpen] = useState(false);
+  const { me, hydrated } = useStore();
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-night/90 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-line/80 bg-paper/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center gap-6 px-5 py-3.5 sm:px-8">
-        <Link href="/" className="group flex items-center gap-3" aria-label="The Quiet Floor, home">
-          <Seal className="h-9 w-9 shrink-0 text-brass transition-colors group-hover:text-bone" />
-          <span className="flex flex-col leading-none">
-            <span className="font-display text-[1.3rem] font-semibold tracking-tight text-bone">
-              The Quiet Floor
-            </span>
-            <span className="mono-label mt-1 text-[0.5rem]">
-              Ministry of Records · File 41-K
-            </span>
-          </span>
-        </Link>
-
-        <nav className="ml-auto hidden items-center gap-6 md:flex">
-          {links.map((link) => {
-            const active = isActive(pathname, link.href);
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`mono-label transition-colors hover:text-bone ${
-                  active ? "text-brass" : ""
-                }`}
-              >
-                {link.label}
-                <span
-                  className={`ml-1 inline-block h-px w-0 bg-brass align-middle transition-all duration-300 ${
-                    active ? "w-4" : ""
-                  }`}
-                />
-              </Link>
-            );
-          })}
-        </nav>
-
-        <div className="ml-auto flex items-center gap-4 md:ml-0">
-          <span className="mono-label hidden sm:inline">
-            {String(done).padStart(2, "0")} / {String(chapters.length).padStart(2, "0")}
-          </span>
-          <Link href="/story" className="btn btn-ghost px-4 py-2.5">
-            {done > 0 ? "Continue" : "Begin"}
-          </Link>
-        </div>
-      </div>
-
-      <nav className="scrollbar-thin flex items-center gap-5 overflow-x-auto border-t border-line-soft px-5 py-2.5 md:hidden">
-        {links.map((link) => {
-          const active = isActive(pathname, link.href);
-          return (
+        <Logo compact />
+        <nav className="ml-auto hidden items-center gap-7 md:flex">
+          {links.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className={`mono-label shrink-0 transition-colors ${
-                active ? "text-brass" : "hover:text-bone"
-              }`}
+              className="text-[0.8rem] font-medium text-gray transition hover:text-ink"
             >
               {link.label}
             </Link>
-          );
-        })}
-        <span className="mono-label ml-auto shrink-0 text-brass/70">
-          {String(done).padStart(2, "0")}/{String(chapters.length).padStart(2, "0")}
-        </span>
-      </nav>
+          ))}
+        </nav>
+        <div className="ml-auto flex items-center gap-2 md:ml-0">
+          <Link
+            href="/demo"
+            className="hidden rounded-full border border-line bg-white/70 px-4 py-2 text-[0.78rem] font-semibold text-ink transition hover:border-sejong/40 hover:text-sejong sm:inline-flex"
+          >
+            Try the demo
+          </Link>
+          <Link
+            href={hydrated && me ? "/home" : "/onboarding"}
+            className="inline-flex items-center gap-1.5 rounded-full bg-sejong px-4 py-2 text-[0.78rem] font-semibold text-white transition hover:bg-sejong-deep"
+          >
+            {hydrated && me ? "Open app" : "Start free"}
+            <Icon name="arrowRight" size={13} />
+          </Link>
+          <button
+            type="button"
+            onClick={() => setOpen((value) => !value)}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line text-ink md:hidden"
+            aria-label="Toggle menu"
+            aria-expanded={open}
+          >
+            <Icon name={open ? "x" : "menu"} size={17} />
+          </button>
+        </div>
+      </div>
+
+      {open && (
+        <div className="border-t border-line bg-paper px-5 py-4 md:hidden">
+          <nav className="flex flex-col gap-1">
+            {links.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setOpen(false)}
+                className="rounded-xl px-3 py-2.5 text-sm font-medium text-gray hover:bg-white hover:text-ink"
+              >
+                {link.label}
+              </Link>
+            ))}
+            <Link
+              href="/demo"
+              onClick={() => setOpen(false)}
+              className="mt-1 rounded-xl bg-sejong-tint px-3 py-2.5 text-sm font-semibold text-sejong"
+            >
+              Try the demo as Aline
+            </Link>
+          </nav>
+        </div>
+      )}
     </header>
   );
 }
