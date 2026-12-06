@@ -2,9 +2,11 @@ import type { ReactNode } from "react";
 
 const badgeTones: Record<string, string> = {
   blue: "bg-sejong-tint text-sejong border-[#C9D9EC]",
-  red: "bg-[#F7E8EC] text-red border-[#E8C9D1]",
-  green: "bg-[#E7F2EC] text-[#2F6B4F] border-[#C9E0D3]",
-  gold: "bg-[#FBF1DC] text-[#7A5A12] border-[#E9D7AE]",
+  red: "bg-red-tint text-red border-[#E8C9D1]",
+  green: "bg-jade-tint text-jade border-[#C9E0D3]",
+  gold: "bg-ochre-tint text-ochre-deep border-[#E9D7AE]",
+  celadon: "bg-celadon-tint text-jade-deep border-[#C9DCD0]",
+  plum: "bg-plum-tint text-plum border-[#DEC9D6]",
   gray: "bg-paper-2 text-gray border-line",
   outline: "bg-transparent text-gray border-line",
 };
@@ -36,7 +38,7 @@ export function ProgressBar({
   tone?: "blue" | "red" | "green";
   className?: string;
 }) {
-  const fill = tone === "red" ? "bg-red" : tone === "green" ? "bg-[#2F6B4F]" : "bg-sejong";
+  const fill = tone === "red" ? "bg-red" : tone === "green" ? "bg-jade" : "bg-sejong";
   return (
     <div className={`h-1.5 w-full overflow-hidden rounded-full bg-line/70 ${className}`}>
       <div
@@ -82,13 +84,21 @@ export function Stat({
   value,
   label,
   hint,
+  tone = "blue",
 }: {
   value: ReactNode;
   label: string;
   hint?: string;
+  tone?: "blue" | "red" | "gold" | "jade";
 }) {
+  const top = {
+    blue: "border-t-sejong",
+    red: "border-t-red",
+    gold: "border-t-ochre",
+    jade: "border-t-jade",
+  }[tone];
   return (
-    <div className="rounded-2xl border border-line bg-white/60 p-4">
+    <div className={`rounded-2xl border border-t-2 border-line bg-white/60 p-4 ${top}`}>
       <p className="font-display text-3xl leading-none text-ink">{value}</p>
       <p className="mt-2 text-[0.7rem] font-medium tracking-[0.12em] text-gray uppercase">{label}</p>
       {hint && <p className="mt-2 text-xs leading-relaxed text-muted">{hint}</p>}

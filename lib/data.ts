@@ -100,7 +100,7 @@ export const demoProfiles: Profile[] = [
     level: 1,
     ksiBook: 1,
     topik: "Pre-TOPIK",
-    bio: "First-year Korean learner. Mostly here for the weekly conversation and the community board.",
+    bio: "First-year Korean learner at King Sejong Institute Kigali. Mostly here for the weekly conversation and the member board.",
     interests: ["Football", "Music", "Travel"],
     availability: ["Weekday afternoons", "Sunday evening"],
     age: 19,

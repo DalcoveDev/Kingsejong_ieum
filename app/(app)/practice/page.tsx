@@ -11,10 +11,10 @@ import { useStore } from "@/lib/store";
 import type { Rating } from "@/lib/types";
 
 const ratings: { value: Rating; label: string; className: string }[] = [
-  { value: "again", label: "Again", className: "border-red/30 bg-red-tint text-red" },
-  { value: "hard", label: "Hard", className: "border-[#E9D7AE] bg-[#FBF1DC] text-[#7A5A12]" },
-  { value: "good", label: "Good", className: "border-sejong/30 bg-sejong-tint text-sejong" },
-  { value: "easy", label: "Easy", className: "border-[#CFE0D5] bg-[#F4F9F5] text-[#2F6B4F]" },
+  { value: "again", label: "Again", className: "border-vermilion/30 bg-vermilion-tint text-vermilion" },
+  { value: "hard", label: "Hard", className: "border-[#E9D7AE] bg-ochre-tint text-ochre-deep" },
+  { value: "good", label: "Good", className: "border-[#CFE0D5] bg-jade-tint text-jade" },
+  { value: "easy", label: "Easy", className: "border-sejong/30 bg-sejong-tint text-sejong" },
 ];
 
 export default function PracticePage() {

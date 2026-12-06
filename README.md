@@ -1,10 +1,16 @@
 # Sejong Ieum (세종 이음)
 
-A free practice layer for Korean learners. Match with a Korean speaker for one real
-conversation a week, get kind corrections, and turn them into daily practice.
+A practice layer for people already learning Korean at a King Sejong Institute, matched
+with approved Korean buddies. One real conversation a week, kind corrections, and daily
+practice between lessons.
+
+Membership is **approved, not open sign-up**. Learners are current King Sejong Institute
+students (or approved by the Sejong Ieum team); buddies are verified native speakers.
 
 Built as a working demo that runs with **no accounts, no API keys and no paid services**.
-Brand-inspired by the King Sejong Institute identity (independent project, not affiliated).
+Built on the King Sejong Institute curriculum. The official KSIF logo is used at the project
+owner's direction and remains KSIF property; unless separately agreed in writing, this is not
+an official KSIF service.
 
 ---
 
@@ -33,8 +39,8 @@ All personal data is stored in this browser's `localStorage`.
 
 | Route | What it does |
 |---|---|
-| `/demo` | Signs in as **Aline**, a level-2 learner in Kigali, matched with **Jiwon** in Seoul. Fastest way to see everything. |
-| `/onboarding` | Creates your own passport: age gate (15+), role, 5-question placement, interests, availability, guardian consent for 15–17. Retaking the placement from the passport edits that profile in place (and keeps a verified KSI status). |
+| `/demo` | Signs in as **Aline**, a level-2 KSI learner in Kigali, matched with **Jiwon** in Seoul. Fastest way to see everything. |
+| `/onboarding` | Creates your own passport: age gate (15+), role, 5-question placement, interests, availability, guardian consent for 15–17. Retaking the placement from the passport edits that profile in place (and keeps a verified KSI status). In the real product, membership and buddy status are approved by the team. |
 
 You can reset the demo from **Passport → Reset demo data**.
 
@@ -51,19 +57,20 @@ You can reset the demo from **Passport → Reset demo data**.
    scheduler updates the due date.
 5. **Sessions** — RSVP to a culture session and open its room.
 6. **Community** — post two sentences, switch on Native tools, correct a post.
-7. **Passport / Safety** — assigned role, KSI enrollment status, level, interests, guardian policy, block and report. Switch between **Aline (KSI learner)** and **Jiwon (buddy)**; toggle **Demo access preview → Open only** and watch the KSI room and KSI lounge lock.
+7. **Passport / Safety** — assigned role, KSI enrollment status, level, interests, guardian policy, block and report. Switch between **Aline (KSI learner)** and **Jiwon (verified buddy)**; toggle **Demo access preview → Open only** and watch the KSI room and KSI lounge lock.
 
 ---
 
 ## Access model: assigned roles + KSI-only spaces
 
-The platform is open to learners 15+, but it is **not role-free** and the King Sejong
-Institute spaces are not open to everyone.
+Membership is **approved, not open sign-up**. The platform is for current King Sejong
+Institute learners, verified Korean buddies and staff, all aged 15+. Every role is assigned,
+and the King Sejong Institute spaces are narrower still.
 
 | Role | Assigned by | Can use |
 |---|---|---|
-| `learner` | Sejong Ieum team | Open community, weekly match, practice, open sessions |
-| `buddy` | Sejong Ieum team (after verification) | Learner matches, corrections, open sessions |
+| `learner` | Sejong Ieum team, after approval | Member community, weekly match, practice, open sessions |
+| `buddy` | Sejong Ieum team, after verification | Learner matches, corrections, open sessions |
 | `moderator` | Admin | Reports, KSI enrollment review |
 | `admin` | Existing admin | Role assignment, enrollment verification, moderation |
 
@@ -74,8 +81,8 @@ unlocks KSI rooms / the KSI lounge only when all of these are true:
 2. a `ksi_enrollments` row with `status = 'verified'`,
 3. today is between the course `term_start` and `term_end`.
 
-A finished term loses access. Being a past student is not enough. Everyone else keeps the
-open community, the weekly match and practice.
+A finished term loses access. Being a past student is not enough. Approved learners who
+are between courses keep the member community, the weekly match and practice.
 
 In the demo, Aline is a verified current KSI student at the Kigali institute; Eric is
 pending. The passport has a **Demo access preview** switch so you can see both sides without
@@ -179,7 +186,8 @@ Alternative: Neon (Postgres) + Auth.js + a realtime service; more wiring, more c
 8. For production calls, point `NEXT_PUBLIC_JITSI_DOMAIN` at your own Jitsi/JaaS deployment
    (free tier) instead of `meet.jit.si`.
 9. Deploy to Vercel; set the Supabase env vars.
-10. Do not add a paywall. The product promise is free for learners and buddies.
+10. Do not add a paywall. The product promise is free for approved KSI learners and verified
+    buddies.
 
 ---
 
@@ -216,12 +224,19 @@ supabase/schema.sql        Starter schema + RLS policies
 
 ## Brand
 
-- Sejong Blue `#004C97`, Sejong Red `#8A1538`, Cool Gray `#63666A`, paper `#FAF7F2`.
-- The mark is an original ㅅ + ㅎ construction, not the official KSI symbol.
-- No official KSI/KSIF artwork or webfont is bundled. The fonts here are Inter, Noto Sans KR
-  and Gowun Batang from Google Fonts.
-- The product name is **Sejong Ieum** as a working title; it should be reviewed before launch
-  to avoid implying institutional endorsement.
+- Korean colour base (오방색): Sejong Blue `#004C97`, Dancheong Red `#8A1538`, Ochre `#C99A2E`,
+  Jade `#2F6B4F`, Celadon `#A9C7B8`, on hanji paper `#F9F4EB` with ink `#1B1F24`.
+- The header, footer and landing page use the official King Sejong Institute Foundation logo
+  from `public/brand/ksif-logo.svg`, reproduced without alteration. It remains KSIF property;
+  confirm permission before any public launch.
+- `public/brand/ksif-symbol.svg` is a crop of the official CI symbol, used for the favicon and
+  compact app marks. `app/icon.svg` places that symbol on a hanji tile.
+- Fonts: Inter, Noto Sans KR and Gowun Batang from Google Fonts. No official KSIF webfont is
+  bundled.
+- A five-colour dancheong rule, hanji paper grain and a small 이음 seal carry the identity
+  through the UI. The design tokens live in `app/globals.css`.
+- The product name is **Sejong Ieum** as a working title; review it before launch to avoid
+  implying institutional endorsement beyond the logo permission above.
 
 ## Age and safety
 

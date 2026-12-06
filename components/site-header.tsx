@@ -19,14 +19,15 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-line/80 bg-paper/90 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center gap-6 px-5 py-3.5 sm:px-8">
+      <div className="dancheong-rule-thin" />
+      <div className="mx-auto flex max-w-6xl items-center gap-6 px-5 py-3 sm:px-8">
         <Logo compact />
         <nav className="ml-auto hidden items-center gap-7 md:flex">
           {links.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="text-[0.8rem] font-medium text-gray transition hover:text-ink"
+              className="text-[0.8rem] font-medium text-gray transition hover:text-sejong"
             >
               {link.label}
             </Link>
@@ -41,7 +42,7 @@ export function SiteHeader() {
           </Link>
           <Link
             href={hydrated && me ? "/home" : "/onboarding"}
-            className="inline-flex items-center gap-1.5 rounded-full bg-sejong px-4 py-2 text-[0.78rem] font-semibold text-white transition hover:bg-sejong-deep"
+            className="inline-flex items-center gap-1.5 rounded-full bg-sejong px-4 py-2 text-[0.78rem] font-semibold text-white transition hover:bg-indigo"
           >
             {hydrated && me ? "Open app" : "Start free"}
             <Icon name="arrowRight" size={13} />

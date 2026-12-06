@@ -1,45 +1,78 @@
 import Link from "next/link";
 
+/**
+ * The official King Sejong Institute Foundation mark.
+ * The asset lives in public/brand and is reproduced without alteration.
+ */
+export function OfficialLogo({ className = "h-9 w-auto" }: { className?: string }) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src="/brand/ksif-logo.svg"
+      alt="King Sejong Institute Foundation"
+      className={`${className} object-contain`}
+    />
+  );
+}
+
 export function LogoMark({ className = "h-10 w-10" }: { className?: string }) {
   return (
-    <svg
-      viewBox="0 0 48 48"
-      className={className}
-      aria-hidden="true"
-      role="img"
+    <span
+      className={`inline-flex items-center justify-center rounded-xl border border-line bg-white/80 ${className}`}
     >
-      <rect width="48" height="48" rx="12" fill="#004C97" />
-      <circle cx="24" cy="20" r="7.5" fill="none" stroke="#FAF7F2" strokeWidth="2.6" />
-      <path
-        d="M15.5 9.5h17"
-        stroke="#FAF7F2"
-        strokeWidth="2.6"
-        strokeLinecap="round"
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/brand/ksif-symbol.svg"
+        alt=""
+        aria-hidden="true"
+        className="h-[74%] w-[74%] object-contain"
       />
-      <path
-        d="M24 29.5 16.5 40M24 29.5 31.5 40"
-        stroke="#FAF7F2"
-        strokeWidth="2.6"
-        strokeLinecap="round"
-      />
-      <circle cx="37" cy="37" r="3" fill="#8A1538" />
-    </svg>
+    </span>
   );
 }
 
 export function Logo({
   href = "/",
   compact = false,
+  stacked = false,
   className = "",
 }: {
   href?: string;
   compact?: boolean;
+  stacked?: boolean;
   className?: string;
 }) {
+  const official = (
+    <OfficialLogo className={compact ? "h-8 w-auto" : "h-9 w-auto sm:h-10"} />
+  );
+
+  if (stacked) {
+    return (
+      <Link
+        href={href}
+        className={`group flex flex-col gap-2.5 ${className}`}
+        aria-label="Sejong Ieum home"
+      >
+        {official}
+        <span className="flex items-baseline gap-2">
+          <span className="font-display text-lg font-semibold tracking-tight text-ink">
+            Sejong Ieum
+          </span>
+          <span className="font-korean text-[0.6rem] tracking-[0.16em] text-muted">세종 이음</span>
+        </span>
+      </Link>
+    );
+  }
+
   return (
-    <Link href={href} className={`group flex items-center gap-3 ${className}`} aria-label="Sejong Ieum home">
-      <LogoMark className={compact ? "h-8 w-8" : "h-10 w-10"} />
-      <span className="flex flex-col leading-none">
+    <Link
+      href={href}
+      className={`group flex items-center gap-2.5 ${className}`}
+      aria-label="Sejong Ieum home"
+    >
+      {official}
+      <span className="hidden h-7 w-px bg-line sm:block" />
+      <span className="hidden flex-col leading-none sm:flex">
         <span
           className={`font-display font-semibold tracking-tight text-ink ${
             compact ? "text-lg" : "text-xl"
@@ -47,7 +80,7 @@ export function Logo({
         >
           Sejong Ieum
         </span>
-        <span className="mt-1 font-korean text-[0.65rem] tracking-[0.18em] text-muted">
+        <span className="mt-1 font-korean text-[0.62rem] tracking-[0.18em] text-muted">
           세종 이음
         </span>
       </span>

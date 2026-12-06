@@ -69,13 +69,13 @@ export default function CommunityPage() {
     <div className="space-y-6">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="eyebrow">Community board · open to learners 15+</p>
+          <p className="eyebrow">Community board · approved members 15+</p>
           <h1 className="mt-2 font-display text-3xl leading-tight text-ink sm:text-4xl">
             Two sentences are enough.
           </h1>
           <p className="mt-2 max-w-xl text-sm leading-relaxed text-gray">
             A short post, a native correction, a prompt of the day. The KSI lounge is a separate,
-            verified space — it does not appear in the open board.
+            verified space — it does not appear in the member board.
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -334,7 +334,7 @@ export default function CommunityPage() {
                 </p>
                 <p className="mt-1.5 text-[0.76rem] leading-relaxed text-gray">
                   {me.enrollmentStatus === "pending"
-                    ? "Your KSI enrolment is pending. The open board is still fully available."
+                    ? "Your KSI enrolment is pending. The member board is still fully available."
                     : "This profile has no verified KSI enrolment, so the lounge is hidden."}
                 </p>
                 <Link href="/passport" className="mt-3 inline-flex items-center gap-1 text-[0.72rem] font-semibold text-sejong">

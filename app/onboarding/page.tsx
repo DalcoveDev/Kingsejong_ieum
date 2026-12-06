@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/icons";
-import { Logo, LogoMark } from "@/components/logo";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { Badge, ProgressBar } from "@/components/ui";
@@ -77,7 +76,7 @@ export default function OnboardingPage() {
     () => [
       ["Name", name || "—"],
       ["Where", `${city || "—"}, ${country || "—"}`],
-      ["Role", role === "learner" ? "Learner" : "Korean buddy"],
+      ["Role", role === "learner" ? "KSI learner" : "Korean buddy"],
       ["Age", age ? `${age}${needsGuardian ? " · guardian consent" : ""}` : "—"],
       ["Placement", `Level ${level} · Sejong Korean ${ksiBook}`],
       ["Interests", interests.join(", ") || "—"],
@@ -113,7 +112,7 @@ export default function OnboardingPage() {
       bio:
         bio.trim() ||
         (role === "learner"
-          ? "New here. Looking for one honest conversation a week."
+          ? "Learning Korean at a King Sejong Institute. Looking for one honest conversation a week."
           : "Native Korean speaker volunteering for weekly conversation practice."),
       interests,
       availability,
@@ -164,8 +163,9 @@ export default function OnboardingPage() {
               <span className="text-sejong">level passport.</span>
             </h1>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-gray">
-              Five minutes, five placement questions, and one honest picture of where you are. The
-              demo stores this passport in your browser — no account and no email.
+              Five minutes, five placement questions, and one honest picture of where you are.
+              For current King Sejong Institute learners and approved buddies. The demo stores this
+              passport in your browser — no account and no email.
             </p>
 
             <div className="mt-8 space-y-2.5">
@@ -300,13 +300,13 @@ export default function OnboardingPage() {
                       {[
                         {
                           value: "learner" as const,
-                          title: "A Korean learner",
-                          body: "I want a weekly conversation and kind corrections.",
+                          title: "A King Sejong learner",
+                          body: "I already study Korean at a King Sejong Institute.",
                         },
                         {
                           value: "buddy" as const,
                           title: "A Korean buddy",
-                          body: "I am a native speaker and want to volunteer.",
+                          body: "I am a native speaker approved to volunteer.",
                         },
                       ].map((option) => (
                         <button
@@ -339,8 +339,8 @@ export default function OnboardingPage() {
                     {role === "buddy" && (
                       <p className="mt-2 flex items-start gap-1.5 text-[0.72rem] leading-relaxed text-[#7A5A12]">
                         <Icon name="alert" size={13} className="mt-0.5 shrink-0" />
-                        Buddy accounts are verified by the team before they can correct learners.
-                        This demo lets you preview the buddy side.
+                        Buddy accounts are approved and verified by the team before they can
+                        correct learners. This demo lets you preview the buddy side.
                       </p>
                     )}
                   </div>
@@ -359,7 +359,7 @@ export default function OnboardingPage() {
                       />
                       {tooYoung && (
                         <span className="mt-1.5 block text-[0.72rem] font-medium text-red">
-                          Sejong Ieum is for learners aged 15 and over.
+                          Sejong Ieum is for approved members aged 15 and over.
                         </span>
                       )}
                     </label>

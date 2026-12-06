@@ -1,17 +1,41 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #faf7f2;
-  --color-paper-2: #f2ede4;
+  /* Hanji paper and ink */
+  --color-paper: #f9f4eb;
+  --color-paper-2: #f1e8da;
+  --color-paper-3: #e9ddc9;
   --color-ink: #1b1f24;
-  --color-gray: #5d6268;
-  --color-muted: #878b90;
-  --color-line: #ded8cc;
+  --color-gray: #5a6066;
+  --color-muted: #857f74;
+  --color-line: #e2d8c8;
+
+  /* Sejong blue / 쪽빛 indigo */
   --color-sejong: #004c97;
   --color-sejong-deep: #003a75;
-  --color-sejong-tint: #e8f0f9;
+  --color-sejong-tint: #e7eef8;
+  --color-indigo: #0e2a4f;
+  --color-indigo-deep: #081d38;
+  --color-indigo-tint: #e3e9f1;
+
+  /* Dancheong red and vermilion */
   --color-red: #8a1538;
+  --color-red-deep: #73112f;
   --color-red-tint: #f7e8ec;
+  --color-vermilion: #b84328;
+  --color-vermilion-tint: #faebe5;
+
+  /* Ochre (황), jade (단청 녹), celadon (청자), plum (자주) */
+  --color-ochre: #c99a2e;
+  --color-ochre-deep: #7a5a12;
+  --color-ochre-tint: #fbf2dd;
+  --color-jade: #2f6b4f;
+  --color-jade-deep: #23533c;
+  --color-jade-tint: #e9f3ec;
+  --color-celadon: #a9c7b8;
+  --color-celadon-tint: #eef4f0;
+  --color-plum: #5e2a46;
+  --color-plum-tint: #f4eaf0;
   --color-gold: #c6a463;
 
   --font-display: "Gowun Batang", Georgia, "Times New Roman", serif;
@@ -39,8 +63,14 @@
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     background-image:
-      radial-gradient(70% 42% at 82% -8%, rgba(0, 76, 151, 0.07), transparent 68%),
-      radial-gradient(50% 36% at 4% 2%, rgba(138, 21, 56, 0.055), transparent 72%);
+      radial-gradient(64% 40% at 84% -10%, rgba(0, 76, 151, 0.07), transparent 68%),
+      radial-gradient(46% 34% at 2% 2%, rgba(138, 21, 56, 0.05), transparent 72%),
+      radial-gradient(44% 30% at 50% 108%, rgba(201, 154, 46, 0.06), transparent 70%),
+      repeating-linear-gradient(
+        0deg,
+        rgba(112, 92, 58, 0.022) 0 1px,
+        transparent 1px 3px
+      );
     background-attachment: fixed;
   }
 
@@ -97,24 +127,27 @@
   }
 
   .btn-primary {
-    background: var(--color-sejong);
+    background: linear-gradient(180deg, #0a58a8 0%, var(--color-sejong) 58%, #00458b 100%);
     color: #fff;
-    box-shadow: 0 10px 24px -16px rgba(0, 76, 151, 0.9);
+    box-shadow:
+      0 10px 24px -16px rgba(0, 76, 151, 0.95),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2);
   }
 
   .btn-primary:hover:not(:disabled) {
-    background: var(--color-sejong-deep);
+    background: linear-gradient(180deg, #004c97 0%, var(--color-sejong-deep) 100%);
   }
 
   .btn-secondary {
     border-color: var(--color-line);
-    background: rgba(255, 255, 255, 0.7);
+    background: rgba(255, 253, 249, 0.78);
     color: var(--color-ink);
   }
 
   .btn-secondary:hover:not(:disabled) {
     border-color: rgba(0, 76, 151, 0.35);
     color: var(--color-sejong);
+    background: #fffdf9;
   }
 
   .btn-ghost {
@@ -127,12 +160,12 @@
   }
 
   .btn-red {
-    background: var(--color-red);
+    background: linear-gradient(180deg, #9a1b3f 0%, var(--color-red) 60%, #7c1231 100%);
     color: #fff;
   }
 
   .btn-red:hover:not(:disabled) {
-    background: #73112f;
+    background: var(--color-red-deep);
   }
 
   .eyebrow {
@@ -146,7 +179,7 @@
   .card {
     border: 1px solid var(--color-line);
     border-radius: 1.25rem;
-    background: rgba(255, 255, 255, 0.66);
+    background: rgba(255, 253, 249, 0.72);
   }
 
   .link-underline {
@@ -177,9 +210,62 @@
 
   .paper-grid {
     background-image:
-      linear-gradient(rgba(222, 216, 204, 0.55) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(222, 216, 204, 0.55) 1px, transparent 1px);
+      linear-gradient(rgba(226, 216, 200, 0.55) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(226, 216, 200, 0.55) 1px, transparent 1px);
     background-size: 28px 28px;
+  }
+
+  /* A five-colour dancheong rule: blue, red, ochre, jade, celadon. */
+  .dancheong-rule {
+    height: 3px;
+    width: 100%;
+    background: linear-gradient(
+      90deg,
+      var(--color-sejong) 0 20%,
+      var(--color-red) 20% 40%,
+      var(--color-ochre) 40% 60%,
+      var(--color-jade) 60% 80%,
+      var(--color-celadon) 80% 100%
+    );
+  }
+
+  .dancheong-rule-thin {
+    height: 2px;
+    width: 100%;
+    background: linear-gradient(
+      90deg,
+      var(--color-sejong) 0 20%,
+      var(--color-red) 20% 40%,
+      var(--color-ochre) 40% 60%,
+      var(--color-jade) 60% 80%,
+      var(--color-celadon) 80% 100%
+    );
+    opacity: 0.8;
+  }
+
+  /* A quiet hanji panel with a faint woven grain. */
+  .hanji-panel {
+    background-color: rgba(255, 253, 249, 0.76);
+    background-image:
+      radial-gradient(80% 60% at 20% 0%, rgba(201, 154, 46, 0.06), transparent 70%),
+      repeating-linear-gradient(
+        90deg,
+        rgba(112, 92, 58, 0.03) 0 1px,
+        transparent 1px 4px
+      );
+  }
+
+  .seal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid var(--color-red);
+    border-radius: 0.55rem;
+    color: var(--color-red);
+    font-family: var(--font-korean);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    background: rgba(255, 253, 249, 0.7);
   }
 
   .scrollbar-thin::-webkit-scrollbar {

@@ -55,7 +55,7 @@ export default function HomePage() {
     : [
         "A match is being prepared for this week.",
         "The score, reasons and availability overlap will appear here.",
-        "You can still use the practice deck and the open community.",
+        "You can still use the practice deck and the member community.",
       ];
 
   const savedCorrections = data.corrections
@@ -339,8 +339,8 @@ export default function HomePage() {
             )}
           </div>
           <div className="mt-4 grid grid-cols-2 gap-2">
-            <Stat value={savedCorrections.length} label="Saved corrections" />
-            <Stat value={data.sessions.filter((session) => session.attendees.includes(me.id)).length} label="Sessions joined" />
+            <Stat value={savedCorrections.length} label="Saved corrections" tone="gold" />
+            <Stat value={data.sessions.filter((session) => session.attendees.includes(me.id)).length} label="Sessions joined" tone="jade" />
           </div>
         </section>
       </div>

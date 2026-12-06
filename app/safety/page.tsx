@@ -38,7 +38,7 @@ const rules: { icon: IconName; title: string; body: string }[] = [
 ];
 
 const minorRules = [
-  "The platform is for learners aged 15 and over. Under-15 accounts are not created.",
+  "The platform is for approved members aged 15 and over. Under-15 accounts are not created.",
   "Learners aged 15–17 need a guardian to confirm consent during onboarding.",
   "Guardian consent is a recorded flag in this demo, not live verification.",
   "Calls with a minor should have a guardian aware of the time and the room link.",
@@ -100,7 +100,8 @@ export default function SafetyPage() {
               A language exchange needs a door that closes.
             </h1>
             <p className="mt-5 max-w-2xl text-[1rem] leading-relaxed text-gray">
-              Sejong Ieum matches one learner with one buddy for one real conversation a week.
+              Sejong Ieum matches one current King Sejong Institute learner with one verified
+              buddy for one real conversation a week. Membership is approved, not open sign-up.
               That closeness only works if the rules are clear, the exit is easy, and minors are
               protected. This is a product policy demo, not legal advice.
             </p>
@@ -116,6 +117,9 @@ export default function SafetyPage() {
               </Link>
             </div>
             <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[0.72rem] font-medium text-muted">
+              <span className="inline-flex items-center gap-1.5">
+                <Icon name="shield" size={13} className="text-sejong" /> Approved members only
+              </span>
               <span className="inline-flex items-center gap-1.5">
                 <Icon name="check" size={13} className="text-sejong" /> 15+ only
               </span>

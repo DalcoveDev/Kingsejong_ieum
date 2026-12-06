@@ -51,9 +51,10 @@ export function AppShell({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen bg-paper text-ink">
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col border-r border-line bg-white/55 px-5 py-6 lg:flex">
-        <Logo compact />
+        <Logo compact stacked />
+        <div className="dancheong-rule-thin mt-5" />
 
-        <nav className="mt-9 space-y-1">
+        <nav className="mt-5 space-y-1">
           {nav.map((item) => {
             const active = isActive(pathname, item.href);
             return (
@@ -62,7 +63,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                 href={item.href}
                 className={`group flex items-center gap-3 rounded-xl px-3 py-2.5 text-[0.83rem] font-medium transition ${
                   active
-                    ? "bg-sejong text-white shadow-[0_8px_20px_-12px_rgba(0,76,151,0.8)]"
+                    ? "bg-indigo text-white shadow-[0_8px_20px_-12px_rgba(14,42,79,0.9)]"
                     : "text-gray hover:bg-white hover:text-ink"
                 }`}
               >
@@ -71,13 +72,13 @@ export function AppShell({ children }: { children: ReactNode }) {
                 {item.href === "/practice" && dueCount > 0 && (
                   <span
                     className={`rounded-full px-1.5 py-0.5 text-[0.6rem] font-semibold ${
-                      active ? "bg-white/20 text-white" : "bg-red/10 text-red"
+                      active ? "bg-ochre text-indigo-deep" : "bg-red/10 text-red"
                     }`}
                   >
                     {dueCount}
                   </span>
                 )}
-                {active && <span className="h-1.5 w-1.5 rounded-full bg-white/80" />}
+                {active && <span className="h-1.5 w-1.5 rounded-full bg-ochre" />}
               </Link>
             );
           })}
@@ -159,7 +160,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                   href={item.href}
                   className={`flex items-center gap-2 rounded-xl border px-3 py-2.5 text-[0.8rem] font-medium ${
                     isActive(pathname, item.href)
-                      ? "border-sejong bg-sejong text-white"
+                      ? "border-indigo bg-indigo text-white"
                       : "border-line bg-white text-gray"
                   }`}
                 >
@@ -193,12 +194,12 @@ export function AppShell({ children }: { children: ReactNode }) {
                 key={item.href}
                 href={item.href}
                 className={`flex min-w-0 flex-1 flex-col items-center gap-1 rounded-xl px-1 py-1.5 text-[0.58rem] font-medium ${
-                  active ? "text-sejong" : "text-muted"
+                  active ? "text-indigo" : "text-muted"
                 }`}
               >
                 <span
                   className={`flex h-8 w-8 items-center justify-center rounded-full ${
-                    active ? "bg-sejong-tint" : ""
+                    active ? "bg-indigo-tint" : ""
                   }`}
                 >
                   <Icon name={item.icon} size={17} />

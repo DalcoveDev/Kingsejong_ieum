@@ -9,11 +9,11 @@ export const metadata: Metadata = {
     template: "%s · Sejong Ieum",
   },
   description:
-    "A free practice layer for Korean learners. Match with a Korean speaker, have one real conversation a week, keep the corrections, and turn them into daily practice.",
+    "A practice layer for people already learning Korean at a King Sejong Institute, matched with approved Korean buddies. One real conversation a week, kind corrections, and daily practice between lessons.",
   openGraph: {
     title: "Sejong Ieum",
     description:
-      "One real Korean conversation a week, kind corrections, and a practice habit that lasts.",
+      "One real Korean conversation a week for King Sejong Institute learners, with kind corrections and a practice habit that lasts.",
     type: "website",
   },
   applicationName: "Sejong Ieum",

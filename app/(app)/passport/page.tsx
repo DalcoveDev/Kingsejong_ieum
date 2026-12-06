@@ -131,9 +131,9 @@ export default function PassportPage() {
             </div>
           </div>
           <div className="grid w-full grid-cols-3 gap-2 sm:w-auto">
-            <Stat value={me.level} label="Level" />
-            <Stat value={me.ksiBook} label="KSI book" />
-            <Stat value={me.age} label="Age" />
+            <Stat value={me.level} label="Level" tone="blue" />
+            <Stat value={me.ksiBook} label="KSI book" tone="gold" />
+            <Stat value={me.age} label="Age" tone="jade" />
           </div>
         </div>
 
@@ -474,12 +474,12 @@ export default function PassportPage() {
             <p className="eyebrow">The access rule</p>
             <ul className="mt-3 space-y-2.5 text-[0.76rem] leading-relaxed text-gray">
               <li>
-                <span className="font-semibold text-ink">Learner</span> — open community, weekly
-                match, practice, open sessions.
+                <span className="font-semibold text-ink">Approved learner</span> — member
+                community, weekly match, practice, open sessions.
               </li>
               <li>
-                <span className="font-semibold text-ink">Buddy</span> — learner matches, corrections,
-                open sessions. Verified before correcting.
+                <span className="font-semibold text-ink">Verified buddy</span> — learner matches,
+                corrections, open sessions. Approved before correcting.
               </li>
               <li>
                 <span className="font-semibold text-ink">KSI</span> — separate from the account role:

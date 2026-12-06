@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Avatar } from "@/components/avatar";
 import { CorrectionCard } from "@/components/correction-card";
 import { Icon } from "@/components/icons";
-import { LogoMark } from "@/components/logo";
+import { OfficialLogo } from "@/components/logo";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { Badge, SectionHeading } from "@/components/ui";
@@ -17,7 +17,7 @@ const coreFeatures = [
     icon: "spark" as const,
     title: "Ieum Match",
     kicker: "One person, one week",
-    body: "A weekly match with one Korean speaker, chosen for level, interests and a real overlap in your calendars. You get the score and the reasons — not a swipe feed.",
+    body: "A weekly match with one approved Korean buddy, chosen for level, interests and a real overlap in your calendars. You get the score and the reasons — not a swipe feed.",
     detail: "Availability overlap · level fit · shared interests",
   },
   {
@@ -74,20 +74,36 @@ const supporting = [
   {
     icon: "shield" as const,
     title: "Trust & Safety",
-    body: "A 15+ gate, guardian consent, clear rules, and local report and block actions.",
+    body: "A 15+ gate, approved membership, guardian consent, clear rules, and local report and block actions.",
   },
+];
+
+const featureTones = [
+  "bg-sejong-tint text-sejong",
+  "bg-red-tint text-red",
+  "bg-ochre-tint text-ochre-deep",
+  "bg-jade-tint text-jade",
+  "bg-celadon-tint text-jade-deep",
+];
+
+const supportingTones = [
+  "text-sejong",
+  "text-red",
+  "text-ochre-deep",
+  "text-jade",
+  "text-plum",
 ];
 
 const roles = [
   {
     role: "Learner",
-    assigned: "Sejong Ieum team",
-    can: "Open community, weekly match, practice, open sessions",
+    assigned: "Sejong Ieum team, after approval",
+    can: "Member community, weekly match, practice, open sessions",
     tone: "blue" as const,
   },
   {
     role: "Buddy",
-    assigned: "Team, after verification",
+    assigned: "Sejong Ieum team, after verification",
     can: "Learner matches, corrections, open sessions",
     tone: "red" as const,
   },
@@ -118,9 +134,22 @@ export default function HomePage() {
           </div>
           <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-16 pt-14 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:pb-24 lg:pt-20">
             <div className="relative animate-fade-up">
+              <div className="mb-6 inline-flex flex-wrap items-center gap-2.5 rounded-full border border-line bg-white/70 px-3 py-1.5">
+                <OfficialLogo className="h-6 w-auto" />
+                <span className="hidden h-4 w-px bg-line sm:block" />
+                <span className="text-[0.66rem] font-medium tracking-[0.05em] text-gray">
+                  For King Sejong Institute learners
+                </span>
+              </div>
               <p className="eyebrow flex items-center gap-2.5">
-                <span className="h-px w-8 bg-sejong/40" />
-                A free practice layer for Korean learners
+                <span className="flex gap-1" aria-hidden="true">
+                  <span className="h-1.5 w-1.5 rounded-full bg-sejong" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-red" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-ochre" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-jade" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-celadon" />
+                </span>
+                A practice layer between lessons
               </p>
               <h1 className="mt-6 max-w-xl font-display text-[3.35rem] leading-[0.98] tracking-[-0.03em] text-ink sm:text-[4.6rem] lg:text-[5.15rem]">
                 One real
@@ -130,9 +159,10 @@ export default function HomePage() {
                 a week. In Korean.
               </h1>
               <p className="mt-6 max-w-lg text-[1.02rem] leading-relaxed text-gray">
-                Match with a Korean speaker, get kind corrections, and turn every mistake into
-                daily practice. Built for learners who want to use the language, not just collect
-                lessons.
+                Already learning Korean at a King Sejong Institute? Match with an approved
+                Korean buddy, get kind corrections, and turn every mistake into daily practice.
+                Built for learners who want to use the language between lessons, not just collect
+                them.
               </p>
               <p className="mt-3 max-w-lg font-korean text-sm leading-relaxed text-muted">
                 매주 한 번, 진짜 한국어로. 실수는 기록되고, 기록은 연습이 됩니다.
@@ -150,13 +180,16 @@ export default function HomePage() {
 
               <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.72rem] font-medium text-muted">
                 <span className="inline-flex items-center gap-1.5">
-                  <Icon name="check" size={13} className="text-sejong" /> No sign-up in the demo
+                  <Icon name="check" size={13} className="text-sejong" /> Current KSI learners + verified buddies
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Icon name="shield" size={13} className="text-sejong" /> Approved members only
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <Icon name="check" size={13} className="text-sejong" /> 15+ with guardian consent under 18
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <Icon name="check" size={13} className="text-sejong" /> Free for learners and buddies
+                  <Icon name="check" size={13} className="text-sejong" /> No sign-up in the demo
                 </span>
               </div>
             </div>
@@ -296,6 +329,28 @@ export default function HomePage() {
                 <Icon name="reset" size={14} className="text-sejong" /> repeat next week
               </span>
             </div>
+
+            <div className="mt-3 flex flex-wrap items-center gap-2.5 rounded-2xl border border-line bg-white/60 px-5 py-3.5">
+              <span className="mr-1 text-[0.6rem] font-semibold tracking-[0.16em] text-muted uppercase">
+                오방색 · the Korean colour base
+              </span>
+              {[
+                ["쪽빛", "Sejong blue", "bg-sejong"],
+                ["단청 적", "Dancheong red", "bg-red"],
+                ["황", "Ochre", "bg-ochre"],
+                ["단청 녹", "Jade", "bg-jade"],
+                ["청자", "Celadon", "bg-celadon"],
+              ].map(([kr, en, swatch]) => (
+                <span
+                  key={en}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-line bg-paper px-2.5 py-1"
+                >
+                  <span className={`h-2.5 w-2.5 rounded-full ${swatch}`} aria-hidden="true" />
+                  <span className="font-korean text-[0.7rem] text-ink">{kr}</span>
+                  <span className="text-[0.58rem] tracking-[0.08em] text-muted uppercase">{en}</span>
+                </span>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -427,7 +482,11 @@ export default function HomePage() {
               >
                 <div>
                   <div className="flex items-center gap-3">
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-sejong-tint text-sejong">
+                    <span
+                      className={`inline-flex h-10 w-10 items-center justify-center rounded-full ${
+                        featureTones[index % featureTones.length]
+                      }`}
+                    >
                       <Icon name={feature.icon} size={18} />
                     </span>
                     <span className="text-[0.62rem] font-semibold tracking-[0.14em] text-muted uppercase">
@@ -447,9 +506,13 @@ export default function HomePage() {
           </div>
 
           <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-            {supporting.map((item) => (
+            {supporting.map((item, index) => (
               <div key={item.title} className="rounded-2xl border border-line bg-paper-2/40 p-4">
-                <Icon name={item.icon} size={16} className="text-sejong" />
+                <Icon
+                  name={item.icon}
+                  size={16}
+                  className={supportingTones[index % supportingTones.length]}
+                />
                 <h3 className="mt-3 text-sm font-semibold text-ink">{item.title}</h3>
                 <p className="mt-1.5 text-[0.74rem] leading-relaxed text-gray">{item.body}</p>
               </div>
@@ -462,8 +525,8 @@ export default function HomePage() {
           <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
             <SectionHeading
               eyebrow="Access model"
-              title="Open to learners. Assigned roles. KSI spaces that stay closed."
-              lead="The platform is open to learners 15+, but it is not role-free. KSI-only rooms and the KSI lounge need a verified, currently active enrolment — not just a past course."
+              title="Approved members. Assigned roles. KSI spaces that stay closed."
+              lead="Membership is approved, not open sign-up. Current King Sejong Institute learners, verified buddies and staff get assigned roles. KSI-only rooms and the KSI lounge also need a verified, currently active enrolment — not just a past course."
             />
 
             <div className="mt-10 grid gap-5 lg:grid-cols-[1.15fr_0.85fr]">
@@ -603,9 +666,13 @@ export default function HomePage() {
         </section>
 
         {/* Quote */}
-        <section className="border-y border-line bg-sejong text-white">
+        <section className="relative overflow-hidden border-y border-indigo-deep bg-indigo text-white">
+          <div className="dancheong-rule absolute inset-x-0 top-0" />
+          <div className="pointer-events-none absolute -right-16 -top-12 hidden select-none font-korean text-[13rem] leading-none text-white/[0.045] lg:block">
+            이음
+          </div>
           <div className="mx-auto max-w-4xl px-5 py-16 text-center sm:px-8">
-            <Icon name="quote" size={24} className="mx-auto text-white/50" />
+            <Icon name="quote" size={24} className="mx-auto text-celadon/80" />
             <blockquote className="mt-6 font-display text-2xl leading-[1.35] sm:text-[2.1rem]">
               “I stopped waiting until I was ready. I started with one conversation, one correction,
               and one card on the bus.”
@@ -614,26 +681,31 @@ export default function HomePage() {
               <Avatar profile={aline} size="sm" className="border-white/30 bg-white/10 text-white" />
               <div className="text-left">
                 <p className="text-sm font-semibold">Aline Uwase</p>
-                <p className="text-[0.7rem] text-white/60">Learner · Kigali</p>
+                <p className="text-[0.7rem] text-celadon/80">KSI learner · Kigali</p>
               </div>
             </div>
           </div>
+          <div className="dancheong-rule absolute inset-x-0 bottom-0" />
         </section>
 
         {/* Final CTA */}
         <section className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
           <div className="relative overflow-hidden rounded-[2rem] border border-line bg-paper-2/70 px-6 py-14 text-center sm:px-12">
+            <div className="dancheong-rule absolute inset-x-0 top-0" />
             <div className="pointer-events-none absolute inset-0 paper-grid opacity-40" />
             <div className="relative mx-auto max-w-2xl">
-              <LogoMark className="mx-auto h-12 w-12" />
+              <div className="mx-auto flex w-fit items-center gap-3">
+                <OfficialLogo className="h-10 w-auto" />
+                <span className="seal h-9 w-9 text-xs">이음</span>
+              </div>
               <p className="eyebrow mt-5">The next conversation is the practice</p>
               <h2 className="mt-4 font-display text-3xl leading-[1.05] text-ink sm:text-[3.1rem]">
                 Start with one real conversation.
               </h2>
               <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-gray">
-                The demo signs you in as Aline, a level-2 learner in Kigali, matched with Jiwon in
-                Seoul. You can switch to Jiwon, preview the KSI lock, and reset the demo at any
-                time.
+                The demo signs you in as Aline, a level-2 KSI learner in Kigali, matched with
+                Jiwon in Seoul. You can switch to Jiwon, preview the KSI lock, and reset the demo
+                at any time.
               </p>
               <div className="mt-7 flex flex-wrap justify-center gap-2.5">
                 <Link href="/demo" className="btn btn-primary px-6 py-3.5">
